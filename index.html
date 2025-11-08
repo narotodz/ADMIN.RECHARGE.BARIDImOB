@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول</title>
+
+<!-- أيقونات Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    body {
+        font-family: 'Tahoma', sans-serif;
+        background: linear-gradient(135deg, #5ee7df, #b490ca);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        direction: rtl;
+    }
+    .login-box {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        width: 330px;
+        text-align: center;
+        position: relative;
+    }
+    .login-box h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+    input {
+        width: 90%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        outline: none;
+        transition: 0.3s;
+    }
+    input:focus {
+        border-color: #4CAF50;
+        box-shadow: 0 0 5px #4CAF50;
+    }
+    button {
+        width: 95%;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #43a047;
+    }
+    #message {
+        margin-top: 10px;
+        font-weight: bold;
+    }
+    .telegram-link {
+        margin-top: 20px;
+        display: inline-flex;
+        align-items: center;
+        color: #0088cc;
+        font-weight: bold;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    .telegram-link i {
+        margin-left: 8px;
+        font-size: 22px;
+    }
+    .telegram-link:hover {
+        color: #006fa3;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>تسجيل الدخول</h2>
+    <input type="text" id="activationCode" placeholder="أدخل كود التفعيل">
+    <button onclick="checkCode()">تفعيل</button>
+    <p id="message" style="color:red;"></p>
+
+    <!-- رابط تليجرام -->
+    <a class="telegram-link" href="https://t.me/mik_torino" target="_blank">
+        <i class="fab fa-telegram-plane"></i> تواصل معنا
+    </a>
+</div>
+
+<script>
+    // الكود الحقيقي مشفر بـ base64
+    const encodedCode = "TkFOSTQ0Mk4="; // NANI442N مشفر بـ base64
+    const encodedURL  = "aHR0cHM6Ly9saWdodGdyZWVuLWVsZXBoYW50LTQwNDU2Mi5ob3N0aW5nZXJzaXRlLmNvbS9hZHgv"; 
+
+    function decodeBase64(str) {
+        try {
+            return atob(str);
+        } catch {
+            return "";
+        }
+    }
+
+    function checkCode() {
+        const userCode = document.getElementById("activationCode").value.trim();
+        const realCode = decodeBase64(encodedCode);
+        const redirectURL = decodeBase64(encodedURL);
+
+        if (userCode === realCode) {
+            document.getElementById("message").style.color = "green";
+            document.getElementById("message").innerText = "✅ تم التفعيل بنجاح! جاري تحويلك...";
+            setTimeout(() => {
+                window.location.href = redirectURL;
+            }, 1500);
+        } else {
+            document.getElementById("message").style.color = "red";
+            document.getElementById("message").innerText = "❌ كود التفعيل غير صحيح";
+        }
+    }
+</script>
+
+</body>
+</html>
